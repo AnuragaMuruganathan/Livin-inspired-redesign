@@ -1,0 +1,4 @@
+# Local-only files that the deployed site never needs.
+scripts
+*.tsbuildinfo
+ui-ux-audit.html

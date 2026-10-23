@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #1a1a1a;
+  --color-bg-deep: #121212;
+  --color-surface: #222222;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-ink: #f4f1ec;
+  --color-ink-muted: rgb(244 241 236 / 0.68);
+  --color-amber: #e4a111;
+  --color-amber-soft: #f0b93a;
+  --color-sky: #85bfd0;
+  --color-teal: #007898;
+
+  /* Largest gap allowed between neighbouring blocks (images, cards, chips, stacked text). */
+  --spacing-tight: 5px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  --nav-h: 64px;
+  /* Viewport height left under the fixed header. */
+  --screen: calc(100svh - var(--nav-h));
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  /* Section edge padding: keeps text off the section edge without leaving empty bands. */
+  --section-y: clamp(1rem, 2.5vw, 2rem);
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 76px;
+  }
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: clip;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-bg-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+[id],
+.pin-spacer {
+  scroll-margin-top: var(--nav-h);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Section that exactly fills the viewport left under the header. */
+  .screen {
+    min-height: var(--screen);
+  }
+
+  .display {
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    line-height: 1.05;
+  }
+
+  .title {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.12;
+    font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+    text-wrap: balance;
+  }
+
+  .label {
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+    max-width: 58ch;
+    text-wrap: pretty;
+  }
+
+  .scrim-b {
+    background: linear-gradient(to top, rgb(18 18 18 / 0.92) 0%, rgb(18 18 18 / 0.45) 45%, rgb(18 18 18 / 0.05) 100%);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+}
+
+/* Scroll reveals: hidden only when JS is running and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
